@@ -4024,3 +4024,16 @@ h2,
     transform: none !important;
   }
 }
+
+/* Sage & Still portfolio image: preserve the full website screenshot without cropping. */
+.sage-still-project .project-image-wrap {
+  aspect-ratio: 1350 / 586;
+  padding: 12px;
+}
+
+.sage-still-project .project-image-wrap img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
