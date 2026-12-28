@@ -1,6 +1,8 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.add("has-js");
+
   /* Accessible advert modal: delayed, focus-contained and hidden for 30 days after dismissal. */
   const modal = document.getElementById("advModal");
   const closeAdvertButton = document.getElementById("closeAdvBtn");
@@ -48,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const finishLoading = () => resolve();
       advertImage.addEventListener("load", finishLoading, { once: true });
       advertImage.addEventListener("error", finishLoading, { once: true });
+      advertImage.sizes = "(max-width: 460px) 94vw, 430px";
+      advertImage.srcset = "images/flyer-720.webp 720w, " + advertImage.dataset.src + " 1054w";
       advertImage.src = advertImage.dataset.src;
       advertImage.removeAttribute("data-src");
       if (advertImage.complete) finishLoading();
@@ -57,11 +61,18 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const revealAdvert = () => {
-    if (!modal) return;
+    if (!modal || !advertImage?.naturalWidth) return;
+    if (document.querySelector("dialog[open], .nav-links.is-open") ||
+        document.activeElement?.closest("#enquiry, #contact") ||
+        ["#enquiry", "#contact"].includes(location.hash)) {
+      advertRevealed = false;
+      return;
+    }
     previouslyFocusedElement = document.activeElement;
     modal.classList.add("show");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
+    document.querySelectorAll("body > :not(.adv-modal, script)").forEach(el => { el.inert = true; });
     window.setTimeout(() => closeAdvertButton?.focus(), 80);
   };
 
@@ -78,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.classList.remove("show");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    document.querySelectorAll("body > [inert]").forEach(el => { el.inert = false; });
     if (remember) rememberAdvertDismissal();
     if (previouslyFocusedElement instanceof HTMLElement) {
       previouslyFocusedElement.focus({ preventScroll: true });
@@ -131,15 +143,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const primaryNavigation = document.getElementById("primaryNavigation");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const stickyHeight = () => {
+    const pinned = getComputedStyle(navToggle).display === "none"
+      ? primaryNavigation : header;
+    return Math.ceil(pinned?.getBoundingClientRect().height || 0);
+  };
   const updateHeaderOffset = () => {
-    const headerHeight = Math.ceil(header?.getBoundingClientRect().height || 0);
-    document.documentElement.style.setProperty("--sticky-header-offset", `${headerHeight + 10}px`);
+    const headerHeight = stickyHeight();
+    document.documentElement.style.setProperty("--sticky-header-offset", `${headerHeight}px`);
   };
 
-  const setNavigation = (open, { instant = false } = {}) => {
+  const setNavigation = (open) => {
     if (!navToggle || !primaryNavigation) return;
 
-    if (instant) primaryNavigation.classList.add("is-jump-closing");
     navToggle.setAttribute("aria-expanded", String(open));
     primaryNavigation.classList.toggle("is-open", open);
 
@@ -147,16 +163,10 @@ document.addEventListener("DOMContentLoaded", () => {
     icon?.classList.toggle("fa-bars", !open);
     icon?.classList.toggle("fa-xmark", open);
 
-    if (instant) {
-      // Collapse before measuring the anchor so the open menu cannot shift the destination.
-      void primaryNavigation.offsetHeight;
-      window.requestAnimationFrame(() => primaryNavigation.classList.remove("is-jump-closing"));
-    }
-
     updateHeaderOffset();
   };
 
-  const closeNavigation = (options) => setNavigation(false, options);
+  const closeNavigation = () => setNavigation(false);
 
   if (navToggle && primaryNavigation) {
     navToggle.addEventListener("click", () => {
@@ -165,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("click", (event) => {
-      if (!event.target.closest(".nav-container")) closeNavigation();
+      if (primaryNavigation.classList.contains("is-open") && !event.target.closest(".nav-container")) closeNavigation();
     });
 
     let previousViewportWidth = window.innerWidth;
@@ -174,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       () => {
         if (window.innerWidth === previousViewportWidth) return;
         previousViewportWidth = window.innerWidth;
-        closeNavigation({ instant: true });
+        closeNavigation();
         updateHeaderOffset();
       },
       { passive: true }
@@ -199,10 +209,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!target) return;
 
     const isTopTarget = target.id === "top" || target.id === "main-content";
-    const headerHeight = Math.ceil(header?.getBoundingClientRect().height || 0);
+    const headerHeight = stickyHeight();
     const destination = isTopTarget
       ? 0
-      : Math.max(0, Math.round(window.scrollY + target.getBoundingClientRect().top - headerHeight - 10));
+      : Math.max(0, Math.round(window.scrollY + target.getBoundingClientRect().top - headerHeight));
 
     window.scrollTo({
       top: destination,
@@ -226,8 +236,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!target) return;
 
     event.preventDefault();
-    closeNavigation({ instant: true });
+    closeNavigation();
 
+    if (link.classList.contains("skip-link")) {
+      target.tabIndex = -1;
+      target.focus({preventScroll: true});
+    }
     // Wait for the collapsed header layout to settle before measuring the section.
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => scrollToPageTarget(target, hash));
@@ -240,19 +254,218 @@ document.addEventListener("DOMContentLoaded", () => {
     () => {
       const target = getPageTarget(window.location.hash);
       if (!target) return;
-      closeNavigation({ instant: true });
+      closeNavigation();
       window.requestAnimationFrame(() => scrollToPageTarget(target, window.location.hash, { smooth: false, updateHistory: false }));
     },
     { once: true }
   );
 
+  const menuLinks = [...primaryNavigation.querySelectorAll('a[href^="#"]')];
+  const sections = menuLinks.map(link => getPageTarget(link.hash));
+  let previousSection = -1;
+  const updateSection = () => {
+    const boundary = stickyHeight() + 55;
+    let selected = -1;
+    sections.forEach((el, i) => {
+      const box = el.getBoundingClientRect();
+      if (box.top <= boundary && box.bottom > boundary) selected = i;
+    });
+    if (selected === previousSection) return;
+    menuLinks[previousSection]?.removeAttribute("aria-current");
+    menuLinks[selected]?.setAttribute("aria-current", "location");
+    previousSection = selected;
+  };
+  window.addEventListener("scroll", updateSection, { passive: true });
+  updateSection();
+
   const backToTopButton = document.getElementById("backToTop");
   if (backToTopButton) {
+    const rightControls = document.querySelectorAll(".slider .next, .footer-submit-btn, .business-card-save-button");
     const updateBackToTopVisibility = () => {
+      const nearControl = window.innerWidth <= 760 && [...rightControls].some(item => {
+        const rect = item.getBoundingClientRect();
+        return rect.bottom > window.innerHeight - 65 && rect.top < window.innerHeight && rect.right > window.innerWidth - 58;
+      });
       backToTopButton.classList.toggle("show", window.scrollY > 300);
+      backToTopButton.classList.toggle("near-control", nearControl);
     };
     window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+    window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
     updateBackToTopVisibility();
+  }
+
+  /* The three feature thumbnails reuse the copy from the benefits section. */
+  const hero = document.querySelector(".hero");
+  const heading = hero.querySelector("h1");
+  const description = hero.querySelector(".hero-description");
+  const tabs = [...hero.querySelectorAll(".feature-tab")];
+  const scenes = hero.querySelectorAll(".scene");
+  const features = document.querySelectorAll(".trust-slider article");
+  const slides = [
+    [heading.textContent, description.textContent],
+    [tabs[1].textContent, features[5].querySelector("span").textContent],
+    [tabs[2].textContent, features[4].querySelector("span").textContent]
+  ];
+  let slide = 0;
+  const selectSlide = (number) => {
+    slide = (number + tabs.length) % tabs.length;
+    heading.textContent = slides[slide][0].trim();
+    description.textContent = slides[slide][1].trim();
+    tabs.forEach((tab, index) => {
+      tab.setAttribute("aria-pressed", String(index === slide));
+      scenes[index].classList.toggle("is-current", index === slide);
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.disabled = false;
+    tab.addEventListener("click", () => selectSlide(i));
+  });
+  const enableArrows = (container, handler) => {
+    container.querySelectorAll(".step-arrow").forEach((button) => {
+      button.hidden = false;
+      button.addEventListener("click", () => handler(button.classList.contains("next") ? 1 : -1));
+    });
+  };
+  enableArrows(hero, step => selectSlide(slide + step));
+  hero.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    selectSlide(slide + (event.key === "ArrowRight" ? 1 : -1));
+    if (event.target.closest(".feature-tab")) tabs[slide].focus({ preventScroll: true });
+  });
+  let touch;
+  hero.addEventListener("touchstart", event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  hero.addEventListener("touchend", event => {
+    if (!touch || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.8) selectSlide(slide + (dx < 0 ? 1 : -1));
+    touch = null;
+  }, { passive: true });
+  selectSlide(0);
+
+  /* Feature and service rows retain native horizontal scrolling on touch screens. */
+  document.querySelectorAll(".slider").forEach((slider) => {
+    const track = slider.querySelector(".slider-track");
+    const cards = [...track.children];
+    const pages = slider.querySelector(".slider-pages");
+    const label = slider.getAttribute("aria-label");
+    const showPrices = slider.classList.contains("service-slider");
+    let size = 1, steps = 1, spacing = 1, queued;
+    track.tabIndex = 0;
+    track.setAttribute("aria-label", label);
+    track.setAttribute("role", "group");
+    const current = () => Math.max(0, Math.min(steps - 1, Math.round(track.scrollLeft / spacing)));
+    const move = (number) => {
+      const index = (number + steps) % steps;
+      track.scrollTo({ left: index * spacing, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+    };
+    const update = () => {
+      const index = current();
+      [...pages.children].forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === index)));
+      if (showPrices) {
+        // Let shorter packages take only the height of the current group.
+        cards.forEach((card, i) => card.classList.toggle("offscreen", i < index || i >= index + size));
+      }
+    };
+    const measure = () => {
+      const previous = current();
+      const count = Number(getComputedStyle(slider).getPropertyValue("--count")) || 1;
+      const changed = count !== size;
+      size = count;
+      steps = Math.max(1, cards.length - size + 1);
+      spacing = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      if (pages.childElementCount !== steps) {
+        pages.replaceChildren();
+        for (let i = 0; i < steps; i++) {
+          const button = document.createElement("button");
+          const last = size === 1 ? "" : "–" + (i + size);
+          button.type = "button";
+          button.setAttribute("aria-label", label + " " + (i + 1) + last);
+          button.addEventListener("click", () => move(i));
+          pages.append(button);
+        }
+      }
+      if (changed) track.scrollLeft = Math.min(previous, steps - 1) * spacing;
+      update();
+    };
+    const schedule = () => {
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(measure);
+    };
+    enableArrows(slider, step => move(current() + step));
+    pages.hidden = false;
+    slider.classList.add("enhanced");
+    track.addEventListener("scroll", update, { passive: true });
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      move(current() + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(schedule);
+      cards.forEach(card => observer.observe(card));
+    }
+    window.addEventListener("resize", measure, { passive: true });
+    document.fonts?.ready.then(schedule);
+    measure();
+  });
+
+  /* Every project keeps its original caption and links, including private examples. */
+  const gallery = document.querySelector(".projects-section");
+  const dialog = gallery.querySelector(".project-dialog");
+  if (typeof dialog.showModal === "function") {
+    const view = dialog.querySelector(".project-view");
+    let activeCard;
+    const restoreCaption = () => {
+      if (!activeCard) return;
+      const caption = view.querySelector(".project-caption");
+      caption.hidden = true;
+      activeCard.append(caption);
+      activeCard = null;
+      view.replaceChildren();
+    };
+    const closeProject = () => {
+      dialog.close();
+      restoreCaption();
+    };
+    dialog.querySelector(".dialog-close").addEventListener("click", closeProject);
+    dialog.addEventListener("close", () => {
+      if (!dialog.open) restoreCaption();
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog || event.target.closest('a[href^="#"]')) closeProject();
+    });
+    gallery.querySelectorAll(".project-card").forEach(card => {
+      const img = card.querySelector("img");
+      const caption = card.querySelector(".project-caption");
+      const title = caption.querySelector("h3");
+      const tile = document.createElement("button");
+      const label = document.createElement("span");
+      tile.className = "project-tile";
+      tile.type = "button";
+      tile.setAttribute("aria-haspopup", "dialog");
+      label.className = "tile-title";
+      label.textContent = title.textContent.trim();
+      tile.append(label);
+      card.append(tile);
+      caption.hidden = true;
+      tile.addEventListener("click", () => {
+        activeCard = card;
+        const preview = img.cloneNode();
+        preview.loading = "eager";
+        preview.fetchPriority = "high";
+        preview.sizes = "min(840px, 95vw)";
+        caption.hidden = false;
+        dialog.setAttribute("aria-label", title.textContent.trim());
+        view.replaceChildren(preview, caption);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+    gallery.classList.add("gallery-ready");
   }
 
   /* Service quote links. */
@@ -260,6 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const serviceSelect = contactForm?.querySelector('select[name="service"]');
   const nameField = contactForm?.querySelector('input[name="name"]');
 
+  let quoteFocusTimer;
   document.querySelectorAll(".quote-link[data-service]").forEach((link) => {
     link.addEventListener("click", () => {
       const requestedService = link.dataset.service;
@@ -269,7 +483,15 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         serviceSelect.value = matchingOption ? matchingOption.value : "Not Sure Yet";
       }
-      window.setTimeout(() => nameField?.focus({ preventScroll: true }), 650);
+      // A pending click must never pull focus out of a field the visitor is editing.
+      window.clearTimeout(quoteFocusTimer);
+      quoteFocusTimer = window.setTimeout(() => {
+        const active = document.activeElement;
+        if (location.hash === "#enquiry" &&
+            (active === link || active === document.body || active?.classList.contains("project-tile"))) {
+          nameField?.focus({ preventScroll: true });
+        }
+      }, reducedMotionQuery.matches ? 90 : 650);
     });
   });
 
@@ -355,7 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* Register the offline-capable service worker after the page has loaded. */
-if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("service-worker.js").catch(() => {
       // The website remains fully usable when service workers are unsupported or blocked.

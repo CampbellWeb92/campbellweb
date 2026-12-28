@@ -11,7 +11,7 @@
   <meta content="Campbell Web creates professional, affordable and mobile-friendly websites for businesses throughout South Africa." name="description"/>
   <meta content="Campbell Web" name="author"/>
   <meta content="index, follow, max-image-preview:large" name="robots"/>
-  <meta content="#0A2540" name="theme-color"/>
+  <meta content="#171d2b" name="theme-color"/>
 
   <!-- SEO AND SOCIAL SHARING -->
   <link href="https://campbellweb.co.za/" rel="canonical"/>
@@ -38,111 +38,10 @@
 
   <!-- FAVICONS AND PWA SETTINGS -->
   <link href="site.webmanifest" rel="manifest"/>
-  <link as="image" href="hero.webp" rel="preload" type="image/webp"/>
-<!-- MAIN STYLESHEET -->
-  <link href="style.css?v=20260810-project-dropdown" rel="stylesheet"/>
-
-  <!-- DESKTOP NAVIGATION OVERRIDE
-       Shows the navigation links permanently on tablet/desktop screens.
-       The existing dropdown menu remains unchanged on mobile screens. -->
-  <style>
-   @media (min-width: 769px) {
-    html {
-     scroll-padding-top: var(--sticky-header-offset, 112px);
-    }
-
-    .theme-header .nav-container {
-     width: min(1320px, 100%);
-     min-height: 78px;
-     margin: 0 auto;
-     padding: 9px 24px;
-     display: flex;
-     flex-direction: row;
-     align-items: center;
-     justify-content: space-between;
-     gap: 16px;
-    }
-
-    .theme-header .logo {
-     flex: 0 0 auto;
-    }
-
-    .theme-header .logo-img {
-     width: 112px;
-    }
-
-    .theme-header .nav-toggle {
-     display: none !important;
-    }
-
-    .theme-header .nav-links,
-    .theme-header .nav-links.is-open {
-     width: auto;
-     max-width: none;
-     max-height: none;
-     margin: 0;
-     padding: 0;
-     display: flex;
-     flex: 1 1 auto;
-     flex-wrap: wrap;
-     align-items: center;
-     justify-content: flex-end;
-     gap: 6px;
-     overflow: visible;
-     opacity: 1;
-     visibility: visible;
-     pointer-events: auto;
-     transform: none;
-    }
-
-    .theme-header .nav-links a {
-     min-height: 38px;
-     padding: 7px 9px;
-     border: 1px solid rgba(255, 255, 255, 0.18);
-     border-radius: 9px;
-     background: rgba(255, 255, 255, 0.055);
-     color: #ffffff;
-     font-size: 0.66rem;
-     font-weight: 800;
-     letter-spacing: 0.025em;
-     white-space: nowrap;
-     box-shadow: none;
-    }
-
-    .theme-header .nav-links a:hover,
-    .theme-header .nav-links a:focus-visible {
-     border-color: rgba(212, 175, 55, 0.78);
-     background: rgba(212, 175, 55, 0.12);
-     color: var(--accent-gold-light);
-    }
-
-    .theme-header .nav-links .nav-contact-button {
-     border-color: var(--accent-gold);
-     background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
-     color: #071827;
-    }
-   }
-
-   @media (min-width: 1100px) {
-    html {
-     scroll-padding-top: var(--sticky-header-offset, 96px);
-    }
-
-    .theme-header .nav-links {
-     flex-wrap: nowrap;
-     gap: 8px;
-    }
-
-    .theme-header .nav-links a {
-     min-height: 40px;
-     padding: 8px 10px;
-     font-size: 0.68rem;
-     letter-spacing: 0.035em;
-    }
-   }
-  </style>
-<noscript>
-</noscript>
+  <link rel="preload" href="hero.webp" as="image" media="(min-width: 761px)" type="image/webp"/>
+  <link rel="preload" href="images/hero-840.webp" as="image" media="(max-width: 760px)" type="image/webp"/>
+  <!-- MAIN STYLESHEET -->
+  <link href="style.css?v=20261228-matte" rel="stylesheet"/>
 
   <!-- STRUCTURED DATA -->
   <script type="application/ld+json">
@@ -168,7 +67,7 @@
   ]
 }
   </script>
-   <link href="assets/icons.css?v=20260804-project12" rel="stylesheet"/>
+   <link href="assets/icons.css?v=20261228-matte" rel="stylesheet"/>
  </head>
  <body>
   <a class="skip-link" href="#main-content">
@@ -199,9 +98,28 @@
   <!-- SITE HEADER / NAVIGATION -->
   <header class="theme-header">
    <nav aria-label="Main navigation" class="nav-container">
+    <div class="masthead">
+     <div class="masthead-inner">
     <a aria-label="Campbell Web home" class="logo" href="#top">
-     <img alt="Campbell Web Logo" class="logo-img" decoding="async" fetchpriority="high" height="480" src="images/logo.webp" width="720"/>
+     <img alt="Campbell Web Logo" class="logo-img" decoding="async" fetchpriority="high" height="480" src="images/logo.webp" srcset="images/brand-360.webp 360w, images/brand-630.webp 630w, images/logo.webp 1536w" sizes="190px" width="720"/>
     </a>
+      <div class="quick-contact">
+     <a href="tel:+27606990845">
+      <i aria-hidden="true" class="fa-solid fa-phone">
+      </i>
+      060 699 0845
+     </a>
+     <a href="mailto:infocampbellweb@gmail.com">
+      <i aria-hidden="true" class="fa-solid fa-envelope">
+      </i>
+      infocampbellweb@gmail.com
+     </a>
+      </div>
+      <div class="quick-socials">
+       <a aria-label="Chat with Campbell Web on WhatsApp" href="https://wa.me/27606990845" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a>
+       <a aria-label="Campbell Web on Instagram" href="https://www.instagram.com/campbellwebdev/" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-instagram"></i></a>
+       <a aria-label="Campbell Web on Facebook" href="https://www.facebook.com/profile.php?id=61590211885373" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-facebook-f"></i></a>
+      </div>
     <button aria-controls="primaryNavigation" aria-expanded="false" class="nav-toggle" id="navToggle" type="button">
      <i aria-hidden="true" class="fa-solid fa-bars">
      </i>
@@ -209,18 +127,15 @@
       Menu
      </span>
     </button>
-    <div class="nav-links" id="primaryNavigation">
-     <a href="#why-website">
-      Why a Website?
-     </a>
+     </div>
+    </div>
+    <div class="menu-bar">
+     <div class="nav-links" id="primaryNavigation">
      <a href="#trust-highlights">
       Why Choose Us?
      </a>
-     <a href="#about">
-      About
-     </a>
-     <a href="#process">
-      Process
+     <a href="#projects">
+      Projects
      </a>
      <a href="#services">
       Services
@@ -228,8 +143,14 @@
      <a href="#payment-terms">
       Payment Terms
      </a>
-     <a href="#projects">
-      Projects
+     <a href="#why-website">
+      Why a Website?
+     </a>
+     <a href="#about">
+      About
+     </a>
+     <a href="#process">
+      Process
      </a>
       <a href="#testimonials">
       Testimonials
@@ -238,8 +159,10 @@
       FAQ
      </a>
      <a class="nav-contact-button" href="#contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
       Contact
      </a>
+     </div>
     </div>
    </nav>
   </header>
@@ -251,26 +174,29 @@
 
    <!-- HERO SECTION -->
    <section aria-label="Campbell Web introduction" class="hero">
+    <div class="hero-images" aria-hidden="true">
+     <div class="scene scene-code is-current"></div>
+     <div class="scene scene-work"></div>
+     <div class="scene scene-studio"></div>
+    </div>
+    <div class="hero-steps">
+     <button class="step-arrow previous" aria-label="Previous feature" type="button" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+     <button class="step-arrow next" aria-label="Next feature" type="button" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
     <div class="hero-content">
-     <h1>
+     <h1 aria-live="polite">
       Campbell Web
      </h1>
      <h2>
       Web Development and Design
      </h2>
-     <p>
+     <p class="hero-description">
       Professional websites designed to strengthen your brand, build trust and help your business grow online.
      </p>
-     <div class="hero-trust-line" aria-label="Website features included">
-      <span>Mobile Friendly</span>
-      <b aria-hidden="true">&middot;</b>
-      <span>SEO Ready</span>
-      <b aria-hidden="true">&middot;</b>
-      <span>Hosting Included</span>
-     </div>
      <div class="hero-action-container">
       <a class="hero-btn btn-primary" href="#services">
        View Packages
+       <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
       </a>
       <a class="hero-btn btn-outline" href="#projects">
        View Projects
@@ -278,101 +204,16 @@
      </div>
      <a class="hero-text-link" href="#why-website">
       Why does your business need a website?
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
      </a>
     </div>
-   </section>
-
-   <!-- WHY A WEBSITE SECTION -->
-   <section class="website-benefits-section" id="why-website">
-    <div class="website-benefits-container">
-     <p class="section-label">
-      Online Presence
-     </p>
-     <h2>
-      Why Do You Need a Website?
-     </h2>
-     <p class="section-intro">
-      Having a website offers many advantages for individuals, businesses, organizations, and professionals.
-      It helps build trust, increase visibility, and create more opportunities online.
-     </p>
-     <br/>
-     <div class="benefits-grid">
-      <div class="benefit-card">
-       <span>
-        01
-       </span>
-       <h3>
-        Establishes Credibility
-       </h3>
-       <p>
-        A website helps people find and trust you, making your business look more legitimate and professional.
-       </p>
-      </div>
-      <div class="benefit-card">
-       <span>
-        02
-       </span>
-       <h3>
-        Available 24/7
-       </h3>
-       <p>
-        Your website is accessible anytime, allowing visitors to learn about your products or services from anywhere.
-       </p>
-      </div>
-      <div class="benefit-card">
-       <span>
-        03
-       </span>
-       <h3>
-        Expands Your Reach
-       </h3>
-       <p>
-        A website helps you reach people beyond your local area through search engines and social media.
-       </p>
-      </div>
-      <div class="benefit-card">
-       <span>
-        04
-       </span>
-       <h3>
-        Cost-Effective Marketing
-       </h3>
-       <p>
-        Showcase products, publish articles, collect leads, and promote special offers affordably.
-       </p>
-      </div>
-      <div class="benefit-card">
-       <span>
-        05
-       </span>
-       <h3>
-        Improves Customer Service
-       </h3>
-       <p>
-        Use FAQs, contact forms, chat features, and information pages to answer common questions quickly.
-       </p>
-      </div>
-      <div class="benefit-card">
-       <span>
-        06
-       </span>
-       <h3>
-        Increases Sales Opportunities
-       </h3>
-       <p>
-        Generate leads, accept bookings, process payments, and promote related products or services.
-       </p>
-      </div>
+     <div class="hero-trust-line" role="group" aria-label="Website features included">
+      <button type="button" class="feature-tab scene-code" disabled><span class="feature-title">Mobile Friendly</span></button>
+      <b aria-hidden="true">&middot;</b>
+      <button type="button" class="feature-tab scene-work" disabled><span class="feature-title">SEO Ready</span></button>
+      <b aria-hidden="true">&middot;</b>
+      <button type="button" class="feature-tab scene-studio" disabled><span class="feature-title">Hosting Included</span></button>
      </div>
-     <div class="benefits-summary">
-      <h3>
-       More Than an Online Brochure
-      </h3>
-      <p>
-       A professional website can showcase your work, strengthen your brand, provide useful visitor insights, and give you full control over your business information online.
-      </p>
-     </div>
-    </div>
    </section>
 
    <!-- WHY CHOOSE CAMPBELL  WEB SECTION -->
@@ -388,7 +229,10 @@
       Practical, reliable website development focused on helping small businesses build trust, attract customers and grow online.
      </p>
     </div>
-    <div class="trust-highlights-grid">
+    <div class="slider trust-slider" role="region" aria-label="Benefits">
+     <button class="step-arrow previous" aria-label="Previous benefits" type="button" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+     <button class="step-arrow next" aria-label="Next benefits" type="button" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <div class="trust-highlights-grid slider-track">
      <article>
       <i aria-hidden="true" class="fa-solid fa-wallet">
       </i>
@@ -485,6 +329,8 @@
        </span>
       </div>
      </article>
+    </div>
+     <div class="slider-pages" hidden></div>
     </div>
     <details class="more-benefits">
      <summary>
@@ -691,155 +537,669 @@
     </details>
    </section>
 
-   <!-- ABOUT SECTION -->
-   <section class="about-section" id="about">
-    <div class="about-container">
-     <div class="about-photo-column">
-      <div class="about-photo-frame">
-       <img fetchpriority="low" alt="Carey Campbell, founder and front-end web developer at Campbell Web" decoding="async" height="1000" loading="lazy" src="images/carey.webp" width="1000"/>
-       <div class="about-photo-badge">
-        <strong>
-         Carey Campbell
-        </strong>
-        <span>
-         Founder &amp; Front-End Web Developer
-        </span>
-       </div>
-      </div>
-     </div>
-     <div class="about-content">
-      <p class="section-label">
-       About Campbell Web
-      </p>
-      <h2>
-       Meet Carey Campbell
-      </h2>
-      <p class="about-lead">
-       Campbell Web is led by Carey Campbell, a front-end web developer with three years of hands-on experience creating responsive websites for businesses and service providers.
-      </p>
-      <div class="about-details-grid">
-       <article class="about-detail-card">
-        <i aria-hidden="true" class="fa-solid fa-laptop-code">
-        </i>
-        <div>
-         <h3>
-          Professional Design
-         </h3>
-         <p>
-          Every website is created with a clean layout, consistent branding, mobile responsiveness, readable content and clear calls to action.
-         </p>
-        </div>
-       </article>
-       <article class="about-detail-card">
-        <i aria-hidden="true" class="fa-solid fa-lightbulb">
-        </i>
-        <div>
-         <h3>
-          My Philosophy
-         </h3>
-         <p>
-          A professional website should be attractive, easy to use and built around the client&rsquo;s goals&mdash;not simply copied from a generic template.
-         </p>
-        </div>
-       </article>
-       <article class="about-detail-card">
-        <i aria-hidden="true" class="fa-solid fa-handshake">
-        </i>
-        <div>
-         <h3>
-          Personal Service
-         </h3>
-         <p>
-          Clients work directly with Carey from planning to launch, with clear communication, practical guidance and ongoing support throughout the project.
-         </p>
-        </div>
-       </article>
-      </div><br>
-      <a class="btn btn-gold about-cta" href="#contact">
-       Discuss Your Website
-      </a>
-     </div>
-    </div>
-   </section>
-
-   <!-- PROCESS SECTION -->
-   <section class="process-section" id="process">
+   <!-- PROJECT GALLERY SECTION -->
+   <section class="projects-section" id="projects">
     <div class="section-heading">
      <p class="section-label">
-      Simple &amp; Transparent
+      Our Work
      </p>
      <h2>
-      How It Works
+      Project Gallery
      </h2>
      <p class="section-intro">
-      A clear four-step process keeps your project organised from the first conversation to the final launch.
+      Browse each project at your own pace. View public websites, request access to private examples or enquire about a similar design.
      </p>
     </div>
-    <div class="process-grid">
-     <article class="process-card">
-      <span class="process-number">
-       01
-      </span>
-      <i aria-hidden="true" class="fa-solid fa-comments">
-      </i>
-      <h3>
-       Consultation
-      </h3>
-      <p>
-       We discuss your business, goals, preferred style, content, features and budget.
-      </p>
+    <div aria-label="Project gallery" class="projects-grid">
+     <article aria-label="Project 1 of 15: White Lily" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="White Lily website home page" decoding="async" height="503" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project1-1100.webp" srcset="images/projects/project1-640.webp 640w, images/projects/project1-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Wellness &amp; Beauty
+       </p>
+       <h3>
+        White Lily
+       </h3>
+       <p class="project-description">
+        An elegant multi-page wellness website created to present the brand, introduce its services and guide visitors towards making contact.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Responsive layout
+        </li>
+        <li>
+         Service navigation
+        </li>
+        <li>
+         Gallery section
+        </li>
+        <li>
+         Contact calls to action
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/white-lily/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to White Lily" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
      </article>
-     <article class="process-card">
-      <span class="process-number">
-       02
-      </span>
-      <i aria-hidden="true" class="fa-solid fa-pen-ruler">
-      </i>
-      <h3>
-       Design &amp; Development
-      </h3>
-      <p>
-       Your website is custom-built with responsive layouts, clear navigation and professional branding.
-      </p>
+     <article aria-label="Project 2 of 15: Fruit Stop" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Fruit Stop modern grocery website home page" decoding="async" height="489" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project2-fruitstop-1100.webp" srcset="images/projects/project2-fruitstop-640.webp 640w, images/projects/project2-fruitstop-1100.webp 1100w" width="1100"/>
+      </div>
+       <div class="project-caption">
+       <p class="project-category">
+        Existing Website Refresh
+       </p>
+       <h3>
+        Fruit Stop
+       </h3>
+       <p class="project-description">
+        A modern, professional Fruit Stop website redesign showcasing fresh produce, groceries, and offers with a clean, mobile-responsive layout and fixed social media links.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Responsive layout
+        </li>
+        <li>
+         Product navigation
+        </li>
+        <li>
+         Store finder
+        </li>
+        <li>
+         Clear calls to action
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/FruitStop/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Fruit Stop" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
      </article>
-     <article class="process-card">
-      <span class="process-number">
-       03
-      </span>
-      <i aria-hidden="true" class="fa-solid fa-magnifying-glass">
-      </i>
-      <h3>
-       Review &amp; Revisions
-      </h3>
-      <p>
-       You review the website and provide feedback so agreed changes can be completed before launch.
-      </p>
+     <article aria-label="Project 3 of 15: Campbell Web" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Campbell Web mobile website preview" decoding="async" height="485" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project3-1100.webp" srcset="images/projects/project3-640.webp 640w, images/projects/project3-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Web Design Portfolio
+       </p>
+       <h3>
+        Campbell Web
+       </h3>
+       <p class="project-description">
+        A polished mobile-first business website showcasing web-design packages, recent work and direct contact options in a clear branded layout.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Package pricing
+        </li>
+        <li>
+         Project gallery
+        </li>
+        <li>
+         Contact buttons
+        </li>
+        <li>
+         Responsive design
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb.co.za/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Campbell Web" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
      </article>
-     <article class="process-card">
-      <span class="process-number">
-       04
-      </span>
-      <i aria-hidden="true" class="fa-solid fa-rocket">
-      </i>
-      <h3>
-       Launch &amp; Support
-      </h3>
-      <p>
-       The website is tested, connected to your domain and published, with practical support after launch.
-      </p>
+     <article aria-label="Project 4 of 15: Dag" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Dag dog marketplace website" decoding="async" height="596" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project4-650.webp" srcset="images/projects/project4-480.webp 480w, images/projects/project4-650.webp 650w" width="650"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Online Marketplace
+       </p>
+       <h3>
+        Dag
+       </h3>
+       <p class="project-description">
+        A breeder and dog-listing platform designed to help visitors browse breeders and available dogs while giving registered breeders dedicated account features.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Breeder listings
+        </li>
+        <li>
+         Dog profiles
+        </li>
+        <li>
+         User registration
+        </li>
+        <li>
+         Marketplace navigation
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Dag-Supa/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Dag" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 5 of 15: Massage by Ashl" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Massage by Ashl mobile website" decoding="async" height="487" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project5-1100.webp" srcset="images/projects/project5-640.webp 640w, images/projects/project5-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Massage &amp; Wellness
+       </p>
+       <h3>
+        Massage by Ash
+       </h3>
+       <p class="project-description">
+        A polished mobile-first website created to showcase the Massage by Ash brand, present services and rates, and make booking simple through an integrated live availability system.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+        Responsive design
+        </li>
+        <li>
+        Services and rates section
+        </li>
+        <li>
+        Live booking calendar synced with the scheduling app
+        </li>
+        <li>
+        WhatsApp appointment requests
+        </li>
+       </ul>
+       <div class="project-actions">
+        <span class="project-link-note">
+         <i aria-hidden="true" class="fa-solid fa-link">
+         </i>
+         Live link available on request
+        </span>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Massage by Ashleigh" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 6 of 15: Real Touch Studio" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Real Touch Studio website" decoding="async" height="460" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project6-1100.webp?v=20260815-realtouch" srcset="images/projects/project6-640.webp?v=20260815-realtouch 640w, images/projects/project6-1100.webp?v=20260815-realtouch 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Beauty Studio
+       </p>
+       <h3>
+        Real Touch Studio
+       </h3>
+       <p class="project-description">
+        A feminine beauty-studio website developed to highlight treatments, pricing and studio information with an elegant visual identity.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Treatment pages
+        </li>
+        <li>
+         Price list
+        </li>
+        <li>
+         Google Maps
+        </li>
+        <li>
+         Responsive layout
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Real-Touch-Studio/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Real Touch Studio" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
      </article>
     </div>
-    <div class="turnaround-note">
-     <i aria-hidden="true" class="fa-solid fa-clock">
-     </i>
-     <p>
-      <strong>
-       Typical turnaround:
-      </strong>
-      1&ndash;7 days, depending on the size of the website, required features and how quickly content is supplied.
-     </p>
-    </div>
+    <details class="more-benefits more-projects">
+     <summary>
+      <span>
+       View more projects
+      </span>
+      <i aria-hidden="true" class="fa-solid fa-chevron-down">
+      </i>
+     </summary>
+     <div aria-label="More project gallery" class="projects-grid additional-projects-grid">
+     <article aria-label="Project 7 of 15: Lux Spa" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Lux Spa desktop website" decoding="async" height="485" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project7-1100.webp" srcset="images/projects/project7-640.webp 640w, images/projects/project7-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Luxury Wellness
+       </p>
+       <h3>
+        Lux Spa
+       </h3>
+       <p class="project-description">
+        A premium spa concept with a cinematic hero section, refined typography and focused calls to action for services and appointments.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Custom hero design
+        </li>
+        <li>
+         Service navigation
+        </li>
+        <li>
+         Appointment CTA
+        </li>
+        <li>
+         Premium styling
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/lux-spa/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Lux Spa" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 8 of 15: Lacey&rsquo;s Place" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Lacey's Place guesthouse website showing room options" decoding="async" height="486" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project8-1100.webp" srcset="images/projects/project8-640.webp 640w, images/projects/project8-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Guesthouse &amp; Accommodation
+       </p>
+       <h3>
+        Lacey&rsquo;s Place
+       </h3>
+       <p class="project-description">
+        A colourful, welcoming guesthouse website designed to showcase room options, nightly rates, amenities and booking policies while making enquiries and reservations easy on any device.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Room and rate listings
+        </li>
+        <li>
+         Amenities section
+        </li>
+        <li>
+         Booking policies
+        </li>
+        <li>
+         Mobile-friendly contact options
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/laceys-place/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Lacey's Place" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 9 of 15: Ryan Massage Melrose" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Ryan Massage Melrose mobile website" decoding="async" height="486" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project9-1100.webp" srcset="images/projects/project9-640.webp 640w, images/projects/project9-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Massage Services
+       </p>
+       <h3>
+        Ryan Massage Melrose
+       </h3>
+       <p class="project-description">
+        A responsive massage website created to introduce the practitioner, explain the service philosophy and make bookings easy from a phone.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Service information
+        </li>
+        <li>
+         Business hours
+        </li>
+        <li>
+         WhatsApp contact
+        </li>
+        <li>
+         Mobile navigation
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://massagebyryan.co.za/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+       </i>
+         Live link available on request
+        </span>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Massage by Ashleigh" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 10 of 15: Lazy Larry&rsquo;s Coffee Shop" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Lazy Larry's Coffee Shop website" decoding="async" height="484" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project10-1100.webp" srcset="images/projects/project10-640.webp 640w, images/projects/project10-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Food &amp; Hospitality
+       </p>
+       <h3>
+        Lazy Larry&rsquo;s Coffee Shop
+       </h3>
+       <p class="project-description">
+        A playful coffee-shop website combining branded illustrations with menu highlights and practical information for customers.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Custom branding
+        </li>
+        <li>
+         Menu section
+        </li>
+        <li>
+         Location details
+        </li>
+        <li>
+         Responsive design
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Lazy-Larry-s-Coffee-Shop/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Lazy Larry's" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 11 of 15: Campbell Web Digital Business Card" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Campbell Web interactive digital business card" decoding="async" height="554" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project11-1100.webp" srcset="images/projects/project11-640.webp 640w, images/projects/project11-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Digital Business Card
+       </p>
+       <h3>
+        Campbell Web Digital Business Card
+       </h3>
+       <p class="project-description">
+        A polished interactive business card that brings Campbell Web&rsquo;s contact details, social links, QR access and downloadable contact information together in one fast, mobile-friendly page.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Tap-to-call and WhatsApp
+        </li>
+        <li>
+         Email and social links
+        </li>
+        <li>
+         QR code and save contact
+        </li>
+        <li>
+         Responsive design
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/CampbellWeb-DBC/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A digital business card similar to Campbell Web's" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Design
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 12 of 15: Massage by Donna Digital Business Card" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Massage by Donna interactive digital business card" decoding="async" height="484" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project12-1100.webp?v=20260805-donna-card" srcset="images/projects/project12-640.webp?v=20260805-donna-card 640w, images/projects/project12-1100.webp?v=20260805-donna-card 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Digital Business Card
+       </p>
+       <h3>
+        Massage by Donna Digital Business Card
+       </h3>
+       <p class="project-description">
+        An elegant interactive business card designed for Massage by Donna, bringing contact details, booking access, a QR code and downloadable contact information together in one polished, mobile-friendly page.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Tap-to-call and WhatsApp
+        </li>
+        <li>
+         Email, website and booking links
+        </li>
+        <li>
+         QR code and save contact
+        </li>
+        <li>
+         Responsive design
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Donna-DBC/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A digital business card similar to Massage by Donna's" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Design
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 13 of 15: Massage by Kylie" class="project-card">
+      <div class="project-image-wrap">
+       <img fetchpriority="low" alt="Massage by Kylie refreshed luxury massage website" decoding="async" height="485" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/project13-kylie-1100.webp?v=20260810-kylie-refresh" srcset="images/projects/project13-kylie-640.webp?v=20260810-kylie-refresh 640w, images/projects/project13-kylie-1100.webp?v=20260810-kylie-refresh 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Existing Website Refresh
+       </p>
+       <h3>
+        Massage by Kylie
+       </h3>
+       <p class="project-description">
+        A refreshed existing massage website redesigned with a more polished luxury feel, clearer navigation and stronger booking pathways while retaining the established Massage by Kylie brand.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Existing website refresh
+        </li>
+        <li>
+         Luxury visual redesign
+        </li>
+        <li>
+         Mobile-friendly layout
+        </li>
+        <li>
+         Clear booking pathways
+        </li>
+       </ul>
+       <div class="project-actions">
+        <span class="project-link-note">
+         <i aria-hidden="true" class="fa-solid fa-link">
+         </i>
+         Website available to view on request
+        </span>
+        <a class="project-btn project-btn-secondary quote-link" data-service="Request to view Massage by Kylie" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-eye">
+         </i>
+         Request to View Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 14 of 15: Sage &amp; Still" class="project-card sage-still-project">
+      <div class="project-image-wrap">
+       <img alt="Sage &amp; Still Massage Studio website" decoding="async" height="477" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/sage-still-1100.webp" srcset="images/projects/sage-still-640.webp 640w, images/projects/sage-still-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Luxury Wellness &amp; Massage
+       </p>
+       <h3>
+        Sage &amp; Still
+       </h3>
+       <p class="project-description">
+        A refined massage studio website designed around a calm luxury aesthetic, clear treatment information and an easy path towards booking an appointment.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Luxury visual design
+        </li>
+        <li>
+         Treatment navigation
+        </li>
+        <li>
+         Business hours
+        </li>
+        <li>
+         Mobile-friendly layout
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Sage-Still/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         View Live Website
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Sage &amp; Still" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar Website
+        </a>
+       </div>
+      </div>
+     </article>
+     <article aria-label="Project 15 of 15: Life Admin App" class="project-card life-admin-project">
+      <div class="project-image-wrap">
+       <img alt="Life Admin App personal organiser dashboard" decoding="async" height="484" loading="lazy" sizes="(max-width: 850px) 50vw, 33vw" src="images/projects/life-admin-app-1100.webp" srcset="images/projects/life-admin-app-640.webp 640w, images/projects/life-admin-app-1100.webp 1100w" width="1100"/>
+      </div>
+      <div class="project-caption">
+       <p class="project-category">
+        Free Productivity App
+       </p>
+       <h3>
+        Life Admin App
+       </h3>
+       <p class="project-description">
+        A free-to-use personal organiser designed to keep reminders, recurring tasks and everyday admin in one calm, secure and synced place.
+       </p>
+       <ul aria-label="Features included" class="project-features">
+        <li>
+         Reminders and tasks
+        </li>
+        <li>
+         Recurring reminders
+        </li>
+        <li>
+         Cloud syncing
+        </li>
+        <li>
+         Installable app experience
+        </li>
+       </ul>
+       <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Life-Admin-App/" rel="noopener noreferrer" target="_blank">
+         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
+         </i>
+         Use Life Admin App
+        </a>
+        <a class="project-btn project-btn-secondary quote-link" data-service="A productivity app similar to Life Admin App" href="#enquiry">
+         <i aria-hidden="true" class="fa-solid fa-paper-plane">
+         </i>
+         Request Similar App
+        </a>
+       </div>
+      </div>
+     </article>
+     </div>
+    </details>
+    <dialog class="project-dialog" aria-label="Project gallery">
+     <button aria-label="Close project" class="dialog-close" type="button"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+     <div class="project-view"></div>
+    </dialog>
    </section>
+
+   <!-- CLIENT TESTIMONIALS. -->
 
    <!-- SERVICES AND PRICING SECTION -->
    <section class="services-section" id="services">
@@ -856,7 +1216,10 @@
       Choose a package that matches your business goals. Every website is designed to work smoothly across desktop, tablet, and mobile devices.
      </p>
     </div>
-    <div class="services-grid">
+    <div class="slider service-slider" role="region" aria-label="Packages">
+     <button class="step-arrow previous" aria-label="Previous packages" type="button" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+     <button class="step-arrow next" aria-label="Next packages" type="button" hidden><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <div class="services-grid slider-track">
      <article class="card">
       <div class="card-content">
        <h3>
@@ -1215,26 +1578,19 @@
         </li>
        </ul>
       </div>
-      <div>
       <a class="btn btn-gold quote-link" data-service="Website Updates" href="#enquiry">
        Get Started
       </a>
      </article>
 
-    <!-- DOWNLOAD PRICE LIST -->
-<div class="price-list-download-container">
-
- <a
-  href="images/CampbellWeb-Brochure.pdf"
-  download="CampbellWeb-Brochure.pdf"
-  class="price-list-download"
->
-  <i class="fa-solid fa-download"></i>
-  Download Brochure
-</a>
-
-</div>
-     
+    </div>
+     <div class="slider-pages" hidden></div>
+    </div>
+    <div class="price-list-download-container">
+     <a href="images/CampbellWeb-Brochure.pdf" download="CampbellWeb-Brochure.pdf" class="price-list-download">
+      <i class="fa-solid fa-download" aria-hidden="true"></i>
+      Download Brochure
+     </a>
     </div>
     <aside aria-labelledby="renewal-note-title" class="renewal-note">
      <div class="renewal-note-heading">
@@ -1375,667 +1731,249 @@
     </div>
    </section>
 
-   <!-- PROJECT GALLERY SECTION -->
-   <section class="projects-section" id="projects">
-    <div class="section-heading">
+   <!-- WHY A WEBSITE SECTION -->
+   <section class="website-benefits-section" id="why-website">
+    <div class="website-benefits-container">
      <p class="section-label">
-      Our Work
+      Online Presence
      </p>
      <h2>
-      Project Gallery
+      Why Do You Need a Website?
      </h2>
      <p class="section-intro">
-      Browse each project at your own pace. View public websites, request access to private examples or enquire about a similar design.
+      Having a website offers many advantages for individuals, businesses, organizations, and professionals.
+      It helps build trust, increase visibility, and create more opportunities online.
      </p>
-    </div>
-    <div aria-label="Project gallery" class="projects-grid">
-     <article aria-label="Project 1 of 15: White Lily" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="White Lily website home page" decoding="async" height="503" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project1-1100.webp" srcset="images/projects/project1-640.webp 640w, images/projects/project1-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Wellness &amp; Beauty
-       </p>
+     <div class="benefits-grid">
+      <div class="benefit-card">
+       <span>
+        01
+       </span>
        <h3>
-        White Lily
+        Establishes Credibility
        </h3>
-       <p class="project-description">
-        An elegant multi-page wellness website created to present the brand, introduce its services and guide visitors towards making contact.
+       <p>
+        A website helps people find and trust you, making your business look more legitimate and professional.
        </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Responsive layout
-        </li>
-        <li>
-         Service navigation
-        </li>
-        <li>
-         Gallery section
-        </li>
-        <li>
-         Contact calls to action
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/white-lily/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to White Lily" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
       </div>
-     </article>
-     <article aria-label="Project 2 of 15: Fruit Stop" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Fruit Stop modern grocery website home page" decoding="async" height="489" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project2-fruitstop-1100.webp" srcset="images/projects/project2-fruitstop-640.webp 640w, images/projects/project2-fruitstop-1100.webp 1100w" width="1100"/>
-      </div>
-       <div class="project-caption">
-       <p class="project-category">
-        Existing Website Refresh
-       </p>
+      <div class="benefit-card">
+       <span>
+        02
+       </span>
        <h3>
-        Fruit Stop
+        Available 24/7
        </h3>
-       <p class="project-description">
-        A modern, professional Fruit Stop website redesign showcasing fresh produce, groceries, and offers with a clean, mobile-responsive layout and fixed social media links.
+       <p>
+        Your website is accessible anytime, allowing visitors to learn about your products or services from anywhere.
        </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Responsive layout
-        </li>
-        <li>
-         Product navigation
-        </li>
-        <li>
-         Store finder
-        </li>
-        <li>
-         Clear calls to action
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/FruitStop/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Fruit Stop" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
       </div>
-     </article>
-     <article aria-label="Project 3 of 15: Campbell Web" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Campbell Web mobile website preview" decoding="async" height="485" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project3-1100.webp" srcset="images/projects/project3-640.webp 640w, images/projects/project3-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Web Design Portfolio
-       </p>
+      <div class="benefit-card">
+       <span>
+        03
+       </span>
        <h3>
-        Campbell Web
+        Expands Your Reach
        </h3>
-       <p class="project-description">
-        A polished mobile-first business website showcasing web-design packages, recent work and direct contact options in a clear branded layout.
+       <p>
+        A website helps you reach people beyond your local area through search engines and social media.
        </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Package pricing
-        </li>
-        <li>
-         Project gallery
-        </li>
-        <li>
-         Contact buttons
-        </li>
-        <li>
-         Responsive design
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb.co.za/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Campbell Web" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
       </div>
-     </article>
-     <article aria-label="Project 4 of 15: Dag" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Dag dog marketplace website" decoding="async" height="596" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project4-650.webp" srcset="images/projects/project4-480.webp 480w, images/projects/project4-650.webp 650w" width="650"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Online Marketplace
-       </p>
+      <div class="benefit-card">
+       <span>
+        04
+       </span>
        <h3>
-        Dag
+        Cost-Effective Marketing
        </h3>
-       <p class="project-description">
-        A breeder and dog-listing platform designed to help visitors browse breeders and available dogs while giving registered breeders dedicated account features.
+       <p>
+        Showcase products, publish articles, collect leads, and promote special offers affordably.
        </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Breeder listings
-        </li>
-        <li>
-         Dog profiles
-        </li>
-        <li>
-         User registration
-        </li>
-        <li>
-         Marketplace navigation
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Dag-Supa/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Dag" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
       </div>
-     </article>
-     <article aria-label="Project 5 of 15: Massage by Ashl" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Massage by Ashl mobile website" decoding="async" height="487" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project5-1100.webp" srcset="images/projects/project5-640.webp 640w, images/projects/project5-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Massage &amp; Wellness
-       </p>
+      <div class="benefit-card">
+       <span>
+        05
+       </span>
        <h3>
-        Massage by Ash
+        Improves Customer Service
        </h3>
-       <p class="project-description">
-        A polished mobile-first website created to showcase the Massage by Ash brand, present services and rates, and make booking simple through an integrated live availability system.
+       <p>
+        Use FAQs, contact forms, chat features, and information pages to answer common questions quickly.
        </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-        Responsive design
-        </li>
-        <li>
-        Services and rates section
-        </li>
-        <li>
-        Live booking calendar synced with the scheduling app
-        </li>
-        <li>
-        WhatsApp appointment requests
-        </li>
-       </ul>
-       <div class="project-actions">
-        <span class="project-link-note">
-         <i aria-hidden="true" class="fa-solid fa-link">
-         </i>
-         Live link available on request
-        </span>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Massage by Ashleigh" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
       </div>
-     </article>
-     <article aria-label="Project 6 of 15: Real Touch Studio" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Real Touch Studio website" decoding="async" height="460" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project6-1100.webp?v=20260815-realtouch" srcset="images/projects/project6-640.webp?v=20260815-realtouch 640w, images/projects/project6-1100.webp?v=20260815-realtouch 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Beauty Studio
-       </p>
+      <div class="benefit-card">
+       <span>
+        06
+       </span>
        <h3>
-        Real Touch Studio
+        Increases Sales Opportunities
        </h3>
-       <p class="project-description">
-        A feminine beauty-studio website developed to highlight treatments, pricing and studio information with an elegant visual identity.
+       <p>
+        Generate leads, accept bookings, process payments, and promote related products or services.
        </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Treatment pages
-        </li>
-        <li>
-         Price list
-        </li>
-        <li>
-         Google Maps
-        </li>
-        <li>
-         Responsive layout
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Real-Touch-Studio/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Real Touch Studio" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
       </div>
-     </article>
-    </div>
-    <details class="more-benefits more-projects">
-     <summary>
-      <span>
-       View more projects
-      </span>
-      <i aria-hidden="true" class="fa-solid fa-chevron-down">
-      </i>
-     </summary>
-     <div aria-label="More project gallery" class="projects-grid additional-projects-grid">
-     <article aria-label="Project 7 of 15: Lux Spa" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Lux Spa desktop website" decoding="async" height="496" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project7-1100.webp" srcset="images/projects/project7-640.webp 640w, images/projects/project7-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Luxury Wellness
-       </p>
-       <h3>
-        Lux Spa
-       </h3>
-       <p class="project-description">
-        A premium spa concept with a cinematic hero section, refined typography and focused calls to action for services and appointments.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Custom hero design
-        </li>
-        <li>
-         Service navigation
-        </li>
-        <li>
-         Appointment CTA
-        </li>
-        <li>
-         Premium styling
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/lux-spa/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Lux Spa" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 8 of 15: Lacey&rsquo;s Place" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Lacey's Place guesthouse website showing room options" decoding="async" height="486" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project8-1100.webp" srcset="images/projects/project8-640.webp 640w, images/projects/project8-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Guesthouse &amp; Accommodation
-       </p>
-       <h3>
-        Lacey&rsquo;s Place
-       </h3>
-       <p class="project-description">
-        A colourful, welcoming guesthouse website designed to showcase room options, nightly rates, amenities and booking policies while making enquiries and reservations easy on any device.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Room and rate listings
-        </li>
-        <li>
-         Amenities section
-        </li>
-        <li>
-         Booking policies
-        </li>
-        <li>
-         Mobile-friendly contact options
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/laceys-place/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Lacey's Place" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 9 of 15: Ryan Massage Melrose" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Ryan Massage Melrose mobile website" decoding="async" height="486" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project9-1100.webp" srcset="images/projects/project9-640.webp 640w, images/projects/project9-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Massage Services
-       </p>
-       <h3>
-        Ryan Massage Melrose
-       </h3>
-       <p class="project-description">
-        A responsive massage website created to introduce the practitioner, explain the service philosophy and make bookings easy from a phone.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Service information
-        </li>
-        <li>
-         Business hours
-        </li>
-        <li>
-         WhatsApp contact
-        </li>
-        <li>
-         Mobile navigation
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://massagebyryan.co.za/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-       </i>
-         Live link available on request
-        </span>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Massage by Ashleigh" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 10 of 15: Lazy Larry&rsquo;s Coffee Shop" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Lazy Larry's Coffee Shop website" decoding="async" height="484" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project10-1100.webp" srcset="images/projects/project10-640.webp 640w, images/projects/project10-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Food &amp; Hospitality
-       </p>
-       <h3>
-        Lazy Larry&rsquo;s Coffee Shop
-       </h3>
-       <p class="project-description">
-        A playful coffee-shop website combining branded illustrations with menu highlights and practical information for customers.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Custom branding
-        </li>
-        <li>
-         Menu section
-        </li>
-        <li>
-         Location details
-        </li>
-        <li>
-         Responsive design
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Lazy-Larry-s-Coffee-Shop/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Lazy Larry's" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 11 of 15: Campbell Web Digital Business Card" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Campbell Web interactive digital business card" decoding="async" height="554" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project11-1100.webp" srcset="images/projects/project11-640.webp 640w, images/projects/project11-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Digital Business Card
-       </p>
-       <h3>
-        Campbell Web Digital Business Card
-       </h3>
-       <p class="project-description">
-        A polished interactive business card that brings Campbell Web&rsquo;s contact details, social links, QR access and downloadable contact information together in one fast, mobile-friendly page.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Tap-to-call and WhatsApp
-        </li>
-        <li>
-         Email and social links
-        </li>
-        <li>
-         QR code and save contact
-        </li>
-        <li>
-         Responsive design
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/CampbellWeb-DBC/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A digital business card similar to Campbell Web's" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Design
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 12 of 15: Massage by Donna Digital Business Card" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Massage by Donna interactive digital business card" decoding="async" height="484" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project12-1100.webp?v=20260805-donna-card" srcset="images/projects/project12-640.webp?v=20260805-donna-card 640w, images/projects/project12-1100.webp?v=20260805-donna-card 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Digital Business Card
-       </p>
-       <h3>
-        Massage by Donna Digital Business Card
-       </h3>
-       <p class="project-description">
-        An elegant interactive business card designed for Massage by Donna, bringing contact details, booking access, a QR code and downloadable contact information together in one polished, mobile-friendly page.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Tap-to-call and WhatsApp
-        </li>
-        <li>
-         Email, website and booking links
-        </li>
-        <li>
-         QR code and save contact
-        </li>
-        <li>
-         Responsive design
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Donna-DBC/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A digital business card similar to Massage by Donna's" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Design
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 13 of 15: Massage by Kylie" class="project-card">
-      <div class="project-image-wrap">
-       <img fetchpriority="low" alt="Massage by Kylie refreshed luxury massage website" decoding="async" height="485" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/project13-kylie-1100.webp?v=20260810-kylie-refresh" srcset="images/projects/project13-kylie-640.webp?v=20260810-kylie-refresh 640w, images/projects/project13-kylie-1100.webp?v=20260810-kylie-refresh 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Existing Website Refresh
-       </p>
-       <h3>
-        Massage by Kylie
-       </h3>
-       <p class="project-description">
-        A refreshed existing massage website redesigned with a more polished luxury feel, clearer navigation and stronger booking pathways while retaining the established Massage by Kylie brand.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Existing website refresh
-        </li>
-        <li>
-         Luxury visual redesign
-        </li>
-        <li>
-         Mobile-friendly layout
-        </li>
-        <li>
-         Clear booking pathways
-        </li>
-       </ul>
-       <div class="project-actions">
-        <span class="project-link-note">
-         <i aria-hidden="true" class="fa-solid fa-link">
-         </i>
-         Website available to view on request
-        </span>
-        <a class="project-btn project-btn-secondary quote-link" data-service="Request to view Massage by Kylie" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-eye">
-         </i>
-         Request to View Website
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 14 of 15: Sage &amp; Still" class="project-card sage-still-project">
-      <div class="project-image-wrap">
-       <img alt="Sage &amp; Still Massage Studio website" decoding="async" height="477" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/sage-still-1100.webp" srcset="images/projects/sage-still-640.webp 640w, images/projects/sage-still-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Luxury Wellness &amp; Massage
-       </p>
-       <h3>
-        Sage &amp; Still
-       </h3>
-       <p class="project-description">
-        A refined massage studio website designed around a calm luxury aesthetic, clear treatment information and an easy path towards booking an appointment.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Luxury visual design
-        </li>
-        <li>
-         Treatment navigation
-        </li>
-        <li>
-         Business hours
-        </li>
-        <li>
-         Mobile-friendly layout
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Sage-Still/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         View Live Website
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A website similar to Sage &amp; Still" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar Website
-        </a>
-       </div>
-      </div>
-     </article>
-     <article aria-label="Project 15 of 15: Life Admin App" class="project-card life-admin-project">
-      <div class="project-image-wrap">
-       <img alt="Life Admin App personal organiser dashboard" decoding="async" height="484" loading="lazy" sizes="(max-width: 900px) calc(100vw - 72px), 520px" src="images/projects/life-admin-app-1100.webp" srcset="images/projects/life-admin-app-640.webp 640w, images/projects/life-admin-app-1100.webp 1100w" width="1100"/>
-      </div>
-      <div class="project-caption">
-       <p class="project-category">
-        Free Productivity App
-       </p>
-       <h3>
-        Life Admin App
-       </h3>
-       <p class="project-description">
-        A free-to-use personal organiser designed to keep reminders, recurring tasks and everyday admin in one calm, secure and synced place.
-       </p>
-       <ul aria-label="Features included" class="project-features">
-        <li>
-         Reminders and tasks
-        </li>
-        <li>
-         Recurring reminders
-        </li>
-        <li>
-         Cloud syncing
-        </li>
-        <li>
-         Installable app experience
-        </li>
-       </ul>
-       <div class="project-actions">
-        <a class="project-btn project-btn-primary" href="https://campbellweb92.github.io/Life-Admin-App/" rel="noopener noreferrer" target="_blank">
-         <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square">
-         </i>
-         Use Life Admin App
-        </a>
-        <a class="project-btn project-btn-secondary quote-link" data-service="A productivity app similar to Life Admin App" href="#enquiry">
-         <i aria-hidden="true" class="fa-solid fa-paper-plane">
-         </i>
-         Request Similar App
-        </a>
-       </div>
-      </div>
-     </article>
      </div>
-    </details>
+     <div class="benefits-summary">
+      <h3>
+       More Than an Online Brochure
+      </h3>
+      <p>
+       A professional website can showcase your work, strengthen your brand, provide useful visitor insights, and give you full control over your business information online.
+      </p>
+     </div>
+    </div>
    </section>
 
-   <!-- CLIENT TESTIMONIALS. -->
+   <!-- ABOUT SECTION -->
+   <section class="about-section" id="about">
+    <div class="about-container">
+     <div class="about-photo-column">
+      <div class="about-photo-frame">
+       <img fetchpriority="low" alt="Carey Campbell, founder and front-end web developer at Campbell Web" decoding="async" height="1000" loading="lazy" src="images/carey.webp" srcset="images/carey-600.webp 600w, images/carey.webp 1000w" sizes="(max-width: 780px) min(88vw, 440px), 460px" width="1000"/>
+       <div class="about-photo-badge">
+        <strong>
+         Carey Campbell
+        </strong>
+        <span>
+         Founder &amp; Front-End Web Developer
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="about-content">
+      <p class="section-label">
+       About Campbell Web
+      </p>
+      <h2>
+       Meet Carey Campbell
+      </h2>
+      <p class="about-lead">
+       Campbell Web is led by Carey Campbell, a front-end web developer with three years of hands-on experience creating responsive websites for businesses and service providers.
+      </p>
+      <div class="about-details-grid">
+       <article class="about-detail-card">
+        <i aria-hidden="true" class="fa-solid fa-laptop-code">
+        </i>
+        <div>
+         <h3>
+          Professional Design
+         </h3>
+         <p>
+          Every website is created with a clean layout, consistent branding, mobile responsiveness, readable content and clear calls to action.
+         </p>
+        </div>
+       </article>
+       <article class="about-detail-card">
+        <i aria-hidden="true" class="fa-solid fa-lightbulb">
+        </i>
+        <div>
+         <h3>
+          My Philosophy
+         </h3>
+         <p>
+          A professional website should be attractive, easy to use and built around the client&rsquo;s goals&mdash;not simply copied from a generic template.
+         </p>
+        </div>
+       </article>
+       <article class="about-detail-card">
+        <i aria-hidden="true" class="fa-solid fa-handshake">
+        </i>
+        <div>
+         <h3>
+          Personal Service
+         </h3>
+         <p>
+          Clients work directly with Carey from planning to launch, with clear communication, practical guidance and ongoing support throughout the project.
+         </p>
+        </div>
+       </article>
+      </div>
+      <a class="btn btn-gold about-cta" href="#contact">
+       Discuss Your Website
+      </a>
+     </div>
+    </div>
+   </section>
 
-   <!-- 1 0f 6 -->
+   <!-- PROCESS SECTION -->
+   <section class="process-section" id="process">
+    <div class="section-heading">
+     <p class="section-label">
+      Simple &amp; Transparent
+     </p>
+     <h2>
+      How It Works
+     </h2>
+     <p class="section-intro">
+      A clear four-step process keeps your project organised from the first conversation to the final launch.
+     </p>
+    </div>
+    <div class="process-grid">
+     <article class="process-card">
+      <span class="process-number">
+       01
+      </span>
+      <i aria-hidden="true" class="fa-solid fa-comments">
+      </i>
+      <h3>
+       Consultation
+      </h3>
+      <p>
+       We discuss your business, goals, preferred style, content, features and budget.
+      </p>
+     </article>
+     <article class="process-card">
+      <span class="process-number">
+       02
+      </span>
+      <i aria-hidden="true" class="fa-solid fa-pen-ruler">
+      </i>
+      <h3>
+       Design &amp; Development
+      </h3>
+      <p>
+       Your website is custom-built with responsive layouts, clear navigation and professional branding.
+      </p>
+     </article>
+     <article class="process-card">
+      <span class="process-number">
+       03
+      </span>
+      <i aria-hidden="true" class="fa-solid fa-magnifying-glass">
+      </i>
+      <h3>
+       Review &amp; Revisions
+      </h3>
+      <p>
+       You review the website and provide feedback so agreed changes can be completed before launch.
+      </p>
+     </article>
+     <article class="process-card">
+      <span class="process-number">
+       04
+      </span>
+      <i aria-hidden="true" class="fa-solid fa-rocket">
+      </i>
+      <h3>
+       Launch &amp; Support
+      </h3>
+      <p>
+       The website is tested, connected to your domain and published, with practical support after launch.
+      </p>
+     </article>
+    </div>
+    <div class="turnaround-note">
+     <i aria-hidden="true" class="fa-solid fa-clock">
+     </i>
+     <p>
+      <strong>
+       Typical turnaround:
+      </strong>
+      1&ndash;7 days, depending on the size of the website, required features and how quickly content is supplied.
+     </p>
+    </div>
+   </section>
+
+   <!-- TESTIMONIALS -->
    <section class="testimonials-section" id="testimonials">
     <div class="section-heading">
      <p class="section-label">
@@ -2071,7 +2009,7 @@
      </article>
     </div>
    
- <!-- 2 0f 6 -->
+
    <div class="testimonials-grid">
      <article class="testimonial-card">
       <i aria-hidden="true" class="fa-solid fa-quote-left testimonial-quote-icon">
@@ -2217,6 +2155,148 @@ Yes. The listed website packages include one year of domain registration and hos
     </div>
    </section>
 
+   <!-- ENQUIRY FORM SECTION -->
+   <section aria-labelledby="enquiry-title" class="enquiry-section" id="enquiry">
+    <div class="footer-contact-container">
+     <div class="footer-contact-copy">
+      <p class="section-label">
+       Start Your Project
+      </p>
+      <h2 id="enquiry-title">
+       Send a Quick Enquiry
+      </h2>
+      <p>
+       Tell me what you need and I&rsquo;ll get back to you with practical guidance and the most suitable website option.
+      </p>
+      <div class="footer-contact-points">
+       <span>
+        <i aria-hidden="true" class="fa-solid fa-circle-check">
+        </i>
+        No obligation
+       </span>
+       <span>
+        <i aria-hidden="true" class="fa-solid fa-circle-check">
+        </i>
+        Direct response from Carey
+       </span>
+       <span>
+        <i aria-hidden="true" class="fa-solid fa-clock">
+        </i>
+        Usually answered within 24 hours
+       </span>
+      </div>
+     </div>
+     <form action="https://formsubmit.co/7cbf27dd4d677cf9943c3c99bfef6181" class="footer-contact-form" id="footerContactForm" method="POST">
+      <input name="_subject" type="hidden" value="New Campbell Web website enquiry"/>
+      <input name="_template" type="hidden" value="table"/>
+      <input name="_url" type="hidden" value="https://campbellweb.co.za/"/>
+      <input name="_next" type="hidden" value="https://campbellweb.co.za/thank-you.html"/>
+      <input aria-hidden="true" autocomplete="off" class="form-honeypot" name="_honey" tabindex="-1" type="text"/>
+      <div class="form-grid">
+       <label>
+        <span>
+         Your Name
+         <span aria-hidden="true" class="required-marker">
+          *
+         </span>
+        </span>
+        <input autocomplete="name" name="name" placeholder="Name" required="" type="text"/>
+       </label>
+       <label>
+        <span>
+         Email Address
+         <span aria-hidden="true" class="required-marker">
+          *
+         </span>
+        </span>
+        <input autocomplete="email" name="email" placeholder="you@example.co.za" required="" type="email"/>
+       </label>
+       <label>
+        <span>
+         Phone Number
+         <small>
+          (optional)
+         </small>
+        </span>
+        <input autocomplete="tel" name="phone" placeholder="e.g. 060 000 0000" type="tel"/>
+       </label>
+       <label>
+        <span>
+         Service Needed
+         <span aria-hidden="true" class="required-marker">
+          *
+         </span>
+        </span>
+        <select name="service" required="">
+         <option disabled="" selected="" value="">
+          Select a service
+         </option>
+         <option>
+          Landing Page
+         </option>
+         <option>
+          Single-Page Website
+         </option>
+         <option>
+          Multi-Page Website
+         </option>
+         <option>
+          Professional Website
+         </option>
+         <option>
+          Digital Business Card
+         </option>
+         <option>
+          Website Updates
+         </option>
+         <option>
+          Not Sure Yet
+         </option>
+        </select>
+       </label>
+       <label class="form-full-width">
+        <span>
+         How Can I Help?
+         <span aria-hidden="true" class="required-marker">
+          *
+         </span>
+        </span>
+        <textarea name="message" placeholder="Briefly describe your business and what you would like the website to do." required="" rows="5"></textarea>
+       </label>
+      </div>
+      <label class="consent-field form-full-width">
+       <input name="privacy_consent" required="" type="checkbox" value="Agreed"/>
+       <span>
+        I agree that Campbell Web may use my details to respond to this enquiry. Read the
+        <a href="privacy.html">
+         Privacy Policy
+        </a>.
+        <span aria-hidden="true" class="required-marker">
+         *
+        </span>
+       </span>
+      </label>
+      <p class="form-security-note" id="formSecurityNote">
+       Spam protection is enabled. FormSubmit may ask you to complete a quick security check.
+      </p>
+      <button aria-describedby="footerFormStatus formSecurityNote" class="btn btn-gold footer-submit-btn" id="footerSubmitButton" type="submit">
+       <span>
+        Send Enquiry
+       </span>
+       <i aria-hidden="true" class="fa-solid fa-paper-plane">
+       </i>
+      </button>
+      <p aria-live="polite" class="form-status" id="footerFormStatus" role="status">
+      </p>
+      <p class="form-privacy">
+       <i aria-hidden="true" class="fa-solid fa-lock">
+       </i>
+       Your details will only be used to respond to your enquiry.
+      </p>
+     </form>
+    </div>
+   </section>
+
    <!-- CONTACT BUSINESS CARD SECTION -->
    <section class="business-card-section" id="contact">
     <div class="business-card-heading">
@@ -2232,7 +2312,7 @@ Yes. The listed website packages include one year of domain registration and hos
      </div>
      <div class="business-card-content">
       <header class="business-card-brand">
-       <img alt="Campbell Web" class="business-card-logo" decoding="async" fetchpriority="low" height="480" loading="lazy" src="images/logo2.webp" width="720"/>
+       <img alt="Campbell Web" class="business-card-logo" decoding="async" fetchpriority="low" height="480" loading="lazy" src="images/logo2.webp" srcset="images/logo2-420.webp 420w, images/logo2-720.webp 720w, images/logo2-1020.webp 1020w, images/logo2.webp 1536w" sizes="(max-width: 400px) calc(100vw - 62px), 340px" width="720"/>
        <p>
         Professional, affordable and mobile-friendly websites designed to help your business grow.
        </p>
@@ -2366,156 +2446,13 @@ Yes. The listed website packages include one year of domain registration and hos
      </div>
     </div>
    </section>
-
-   <!-- ENQUIRY FORM SECTION -->
-   <section aria-labelledby="enquiry-title" class="enquiry-section" id="enquiry">
-    <div class="footer-contact-container">
-     <div class="footer-contact-copy">
-      <p class="section-label">
-       Start Your Project
-      </p>
-      <h2 id="enquiry-title">
-       Send a Quick Enquiry
-      </h2>
-      <p>
-       Tell me what you need and I&rsquo;ll get back to you with practical guidance and the most suitable website option.
-      </p>
-      <div class="footer-contact-points">
-       <span>
-        <i aria-hidden="true" class="fa-solid fa-circle-check">
-        </i>
-        No obligation
-       </span>
-       <span>
-        <i aria-hidden="true" class="fa-solid fa-circle-check">
-        </i>
-        Direct response from Carey
-       </span>
-       <span>
-        <i aria-hidden="true" class="fa-solid fa-clock">
-        </i>
-        Usually answered within 24 hours
-       </span>
-      </div>
-     </div>
-     <form action="https://formsubmit.co/7cbf27dd4d677cf9943c3c99bfef6181" class="footer-contact-form" id="footerContactForm" method="POST">
-      <input name="_subject" type="hidden" value="New Campbell Web website enquiry"/>
-      <input name="_template" type="hidden" value="table"/>
-      <input name="_url" type="hidden" value="https://campbellweb.co.za/"/>
-      <input name="_next" type="hidden" value="https://campbellweb.co.za/thank-you.html"/>
-      <input aria-hidden="true" autocomplete="off" class="form-honeypot" name="_honey" tabindex="-1" type="text"/>
-      <div class="form-grid">
-       <label>
-        <span>
-         Your Name
-         <span aria-hidden="true" class="required-marker">
-          *
-         </span>
-        </span>
-        <input autocomplete="name" name="name" placeholder="Name" required="" type="text"/>
-       </label>
-       <label>
-        <span>
-         Email Address
-         <span aria-hidden="true" class="required-marker">
-          *
-         </span>
-        </span>
-        <input autocomplete="email" name="email" placeholder="you@example.co.za" required="" type="email"/>
-       </label>
-       <label>
-        <span>
-         Phone Number
-         <small>
-          (optional)
-         </small>
-        </span>
-        <input autocomplete="tel" name="phone" placeholder="e.g. 060 000 0000" type="tel"/>
-       </label>
-       <label>
-        <span>
-         Service Needed
-         <span aria-hidden="true" class="required-marker">
-          *
-         </span>
-        </span>
-        <select name="service" required="">
-         <option disabled="" selected="" value="">
-          Select a service
-         </option>
-         <option>
-          Landing Page
-         </option>
-         <option>
-          Single-Page Website
-         </option>
-         <option>
-          Multi-Page Website
-         </option>
-         <option>
-          Professional Website
-         </option>
-         <option>
-          Digital Business Card
-         </option>
-         <option>
-          Website Updates
-         </option>
-         <option>
-          Not Sure Yet
-         </option>
-        </select>
-       </label>
-       <label class="form-full-width">
-        <span>
-         How Can I Help?
-         <span aria-hidden="true" class="required-marker">
-          *
-         </span>
-        </span>
-        <textarea name="message" placeholder="Briefly describe your business and what you would like the website to do." required="" rows="5"></textarea>
-       </label>
-      </div>
-      <label class="consent-field form-full-width">
-       <input name="privacy_consent" required="" type="checkbox" value="Agreed"/>
-       <span>
-        I agree that Campbell Web may use my details to respond to this enquiry. Read the
-        <a href="privacy.html">
-         Privacy Policy
-        </a>
-        .
-        <span aria-hidden="true" class="required-marker">
-         *
-        </span>
-       </span>
-      </label>
-      <p class="form-security-note" id="formSecurityNote">
-       Spam protection is enabled. FormSubmit may ask you to complete a quick security check.
-      </p>
-      <button aria-describedby="footerFormStatus formSecurityNote" class="btn btn-gold footer-submit-btn" id="footerSubmitButton" type="submit">
-       <span>
-        Send Enquiry
-       </span>
-       <i aria-hidden="true" class="fa-solid fa-paper-plane">
-       </i>
-      </button>
-      <p aria-live="polite" class="form-status" id="footerFormStatus" role="status">
-      </p>
-      <p class="form-privacy">
-       <i aria-hidden="true" class="fa-solid fa-lock">
-       </i>
-       Your details will only be used to respond to your enquiry.
-      </p>
-     </form>
-    </div>
-   </section>
   </main>
   
   <!-- SITE FOOTER -->
   <footer class="site-footer">
    <div class="footer-main">
     <div class="footer-brand-column">
-     <img fetchpriority="low" alt="Campbell Web" class="footer-logo" decoding="async" height="480" loading="lazy" src="images/logo.webp" width="720"/>
+     <img fetchpriority="low" alt="Campbell Web" class="footer-logo" decoding="async" height="480" loading="lazy" src="images/logo.webp" srcset="images/brand-360.webp 360w, images/brand-630.webp 630w, images/logo.webp 1536w" sizes="190px" width="720"/>
      <p>
       Professional, affordable and mobile-friendly websites designed to help businesses build trust and grow online.
      </p>
@@ -2562,16 +2499,6 @@ Yes. The listed website packages include one year of domain registration and hos
      <h2>
       Contact
      </h2>
-     <a href="tel:+27606990845">
-      <i aria-hidden="true" class="fa-solid fa-phone">
-      </i>
-      060 699 0845
-     </a>
-     <a href="mailto:infocampbellweb@gmail.com">
-      <i aria-hidden="true" class="fa-solid fa-envelope">
-      </i>
-      infocampbellweb@gmail.com
-     </a>
      <a href="#enquiry">
       <i aria-hidden="true" class="fa-solid fa-paper-plane">
       </i>
@@ -2616,7 +2543,7 @@ Yes. The listed website packages include one year of domain registration and hos
   <a aria-label="Back to top" class="back-to-top" href="#top" id="backToTop">
    &uarr;
   </a>
-  <script defer="" src="script.js?v=20260804-navfix">
+  <script defer="" src="script.js?v=20261228-matte">
   </script>
  </body>
 </html>
