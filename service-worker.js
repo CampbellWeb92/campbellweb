@@ -1,22 +1,24 @@
 "use strict";
 
 // Keep the offline shell in sync with the stylesheet and script referenced in index.html.
-const VERSION = "20261228-matte";
+const VERSION = "20261229-hero";
+const SHARED_VERSION = "20261228-matte";
 const PREFIX = "campbellweb-shell-";
 const CACHE_NAME = PREFIX + VERSION;
 const scopeUrl = path => new URL(path, self.registration.scope).href;
 const CORE_ASSETS = [
   "./", "index.html", "offline.html",
   "style.css?v=" + VERSION,
-  "script.js?v=" + VERSION,
+  "style.css?v=" + SHARED_VERSION, // The offline page still uses this URL.
+  "script.js?v=" + SHARED_VERSION,
   "site.webmanifest",
-  "assets/icons.css?v=" + VERSION,
+  "assets/icons.css?v=" + SHARED_VERSION,
   "assets/fonts/fa-solid-subset.woff2",
   "assets/fonts/fa-brands-subset.woff2",
   "assets/fonts/Montserrat_700Bold.woff",
   "assets/fonts/DMSans_400Regular.woff",
   "assets/fonts/DMSans_700Bold.woff",
-  "hero.webp", "images/hero-840.webp",
+  "code.webp", "hero.webp", "code2.webp",
   "images/brand-360.webp", "images/brand-630.webp",
   "images/bluebg.webp", "images/og-image.webp",
   "images/background.webp", "images/logo2-420.webp",
