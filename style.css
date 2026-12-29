@@ -168,9 +168,9 @@ h3 { font-size: 1.13rem; line-height: 1.35; letter-spacing: -.015em; }
 .hero-images { overflow: hidden; z-index: -1; }
 .scene { opacity: 0; transition: opacity .55s ease; background: var(--image) no-repeat center / cover; }
 .scene.is-current { opacity: 1; }
-.scene-code { --image: url("hero.webp"); }
-.scene-work { --image: url("images/projects/sage-still-640.webp"); }
-.scene-studio { --image: url("images/og-image.webp"); }
+.scene-code { --image: url("code.webp"); }
+.scene-work { --image: url("hero.webp"); }
+.scene-studio { --image: url("code2.webp"); }
 .scene.scene-code {
   background-size: max(910px, 83vw) auto;
   background-position: right 0 top 49%;
