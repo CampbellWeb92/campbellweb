@@ -1,7 +1,7 @@
 "use strict";
 
 // Keep the offline shell in sync with the stylesheet and script referenced in index.html.
-const VERSION = "20261229-hero";
+const VERSION = "20261230-heroes";
 const SHARED_VERSION = "20261228-matte";
 const PREFIX = "campbellweb-shell-";
 const CACHE_NAME = PREFIX + VERSION;
@@ -9,7 +9,7 @@ const scopeUrl = path => new URL(path, self.registration.scope).href;
 const CORE_ASSETS = [
   "./", "index.html", "offline.html",
   "style.css?v=" + VERSION,
-  "style.css?v=" + SHARED_VERSION, // The offline page still uses this URL.
+  "image-protection.js",
   "script.js?v=" + SHARED_VERSION,
   "site.webmanifest",
   "assets/icons.css?v=" + SHARED_VERSION,
@@ -22,23 +22,23 @@ const CORE_ASSETS = [
   "images/brand-360.webp", "images/brand-630.webp",
   "images/bluebg.webp", "images/og-image.webp",
   "images/background.webp", "images/logo2-420.webp",
-  "images/flyer-720.webp", "images/carey-600.webp",
+  "images/flyer-720.webp", "images/carey-sharpened.png",
   // Cache one compact preview of each project, even on high-density screens.
-  "images/projects/project1-640.webp",
-  "images/projects/project2-fruitstop-640.webp",
-  "images/projects/project3-640.webp",
-  "images/projects/project4-480.webp",
+  "images/projects/project1-hero-640.webp",
+  "images/projects/project2-fruitstop-hero-640.webp",
+  "images/projects/project3-hero-640.webp",
+  "images/projects/project4-hero-640.webp",
   "images/projects/project5-640.webp",
-  "images/projects/project6-640.webp?v=20260815-realtouch",
-  "images/projects/project7-640.webp",
-  "images/projects/project8-640.webp",
+  "images/projects/project6-hero-640.webp",
+  "images/projects/project7-hero-640.webp",
+  "images/projects/project8-hero-640.webp",
   "images/projects/project9-640.webp",
-  "images/projects/project10-640.webp",
-  "images/projects/project11-640.webp",
-  "images/projects/project12-640.webp?v=20260805-donna-card",
+  "images/projects/project10-hero-640.webp",
+  "images/projects/project11-hero-640.webp",
+  "images/projects/project12-hero-640.webp",
   "images/projects/project13-kylie-640.webp?v=20260810-kylie-refresh",
-  "images/projects/sage-still-640.webp",
-  "images/projects/life-admin-app-640.webp",
+  "images/projects/sage-still-hero-640.webp",
+  "images/projects/life-admin-app-hero-640.webp",
   "images/campbellweb-contact-qr.png", "campbellweb-contact.vcf",
   "images/pwa-192.png", "images/pwa-512.png",
   "images/pwa-maskable-192.png", "images/pwa-maskable-512.png"
@@ -84,7 +84,6 @@ function smallImage(url) {
     "images/logo2.webp": "images/logo2-420.webp",
     "images/logo2-1020.webp": "images/logo2-420.webp",
     "images/logo2-720.webp": "images/logo2-420.webp",
-    "images/carey.webp": "images/carey-600.webp",
     "images/flyer.webp": "images/flyer-720.webp"
   }[file];
 }
