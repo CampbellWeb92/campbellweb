@@ -1,7 +1,7 @@
 "use strict";
 
 // Keep the offline shell in sync with the stylesheet and script referenced in index.html.
-const VERSION = "20261230-heroes";
+const VERSION = "20261230-gallery2";
 const SHARED_VERSION = "20261228-matte";
 const PREFIX = "campbellweb-shell-";
 const CACHE_NAME = PREFIX + VERSION;
@@ -20,7 +20,7 @@ const CORE_ASSETS = [
   "assets/fonts/DMSans_700Bold.woff",
   "code.webp", "hero.webp", "code2.webp",
   "images/brand-360.webp", "images/brand-630.webp",
-  "images/bluebg.webp", "images/og-image.webp",
+  "images/bluebg.webp", "images/CampbellWeb-Social.jpg",
   "images/background.webp", "images/logo2-420.webp",
   "images/flyer-720.webp", "images/carey-sharpened.png",
   // Cache one compact preview of each project, even on high-density screens.
@@ -36,8 +36,8 @@ const CORE_ASSETS = [
   "images/projects/project10-hero-640.webp",
   "images/projects/project11-hero-640.webp",
   "images/projects/project12-hero-640.webp",
-  "images/projects/project13-kylie-640.webp?v=20260810-kylie-refresh",
-  "images/projects/sage-still-hero-640.webp",
+  "images/projects/kylie-home-640.webp",
+  "images/projects/sage-still-home-640.webp",
   "images/projects/life-admin-app-hero-640.webp",
   "images/campbellweb-contact-qr.png", "campbellweb-contact.vcf",
   "images/pwa-192.png", "images/pwa-512.png",

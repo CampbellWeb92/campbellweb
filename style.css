@@ -1064,3 +1064,7 @@ img {
   .gallery-ready .life-admin-project .project-image-wrap { background: #f3f5f7; }
   .gallery-ready .life-admin-project .project-image-wrap img { object-fit: contain; }
 }
+
+/* Keep both homepage headers visible inside the gallery tiles. */
+.gallery-ready .project-image-wrap img[src*="kylie-home-"] { object-fit: contain; background: #171717; }
+.gallery-ready .project-image-wrap img[src*="sage-still-home-"] { object-fit: contain; background: #233f36; }
